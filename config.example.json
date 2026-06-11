@@ -1,0 +1,790 @@
+{
+  "refresh_interval_minutes": 60,
+  "history_days": 730,
+  "ai_enabled": true,
+  "refresh_policy": "slow_conservative",
+  "external_refresh_concurrency": 1,
+  "full_cycle_target_minutes": 60,
+  "refresh_ttl_minutes": {
+    "crypto": 60,
+    "traditional": 720,
+    "fred": 1440,
+    "macro": 1440,
+    "volatility": 360,
+    "stress": 1440
+  },
+  "source_rate_limits": {
+    "binance": { "min_interval_seconds": 1, "backoff_seconds": 90 },
+    "coinbase": { "min_interval_seconds": 1, "backoff_seconds": 90 },
+    "stooq": { "min_interval_seconds": 3, "backoff_seconds": 180 },
+    "yahoo": { "min_interval_seconds": 3, "backoff_seconds": 300 },
+    "tiingo": { "min_interval_seconds": 3, "daily_cap": 400, "backoff_seconds": 900 },
+    "polygon": { "min_interval_seconds": 15, "daily_cap": 250, "backoff_seconds": 1800 },
+    "treasury": { "min_interval_seconds": 3, "backoff_seconds": 300 },
+    "fred": { "min_interval_seconds": 1, "backoff_seconds": 120 },
+    "twelvedata": { "min_interval_seconds": 10, "daily_cap": 700, "backoff_seconds": 900 },
+    "finnhub": { "min_interval_seconds": 2, "daily_cap": 900, "backoff_seconds": 600 },
+    "eodhd": { "min_interval_seconds": 10, "daily_cap": 300, "backoff_seconds": 900 },
+    "fmp": { "min_interval_seconds": 10, "daily_cap": 200, "backoff_seconds": 900 },
+    "marketstack": { "min_interval_seconds": 30, "daily_cap": 50, "backoff_seconds": 1800 }
+  },
+  "thresholds": {
+    "crash_score": 65,
+    "undervalued_score": 60,
+    "stabilizing_score": 55
+  },
+  "assets": [
+    {
+      "id": "btc",
+      "symbol": "BTC",
+      "name": "比特币",
+      "category": "加密货币",
+      "source": "binance",
+      "source_id": "bitcoin"
+    },
+    {
+      "id": "eth",
+      "symbol": "ETH",
+      "name": "以太坊",
+      "category": "加密货币",
+      "source": "binance",
+      "source_id": "ethereum"
+    },
+    {
+      "id": "sol",
+      "symbol": "SOL",
+      "name": "Solana 公链",
+      "category": "加密货币",
+      "source": "binance",
+      "source_id": "solana"
+    },
+    {
+      "id": "bnb",
+      "symbol": "BNB",
+      "name": "币安币",
+      "category": "加密货币",
+      "source": "binance",
+      "source_id": "binancecoin"
+    },
+    {
+      "id": "xrp",
+      "symbol": "XRP",
+      "name": "瑞波币",
+      "category": "加密货币",
+      "source": "binance",
+      "source_id": "ripple"
+    },
+    {
+      "id": "doge",
+      "symbol": "DOGE",
+      "name": "狗狗币",
+      "category": "加密货币",
+      "source": "binance",
+      "source_id": "dogecoin"
+    },
+    {
+      "id": "ada",
+      "symbol": "ADA",
+      "name": "Cardano 公链",
+      "category": "加密货币",
+      "source": "binance",
+      "source_id": "cardano"
+    },
+    {
+      "id": "gold",
+      "symbol": "GLD",
+      "name": "黄金 ETF",
+      "category": "贵金属",
+      "source": "stooq",
+      "source_id": "GLD"
+    },
+    {
+      "id": "silver",
+      "symbol": "SLV",
+      "name": "白银 ETF",
+      "category": "贵金属",
+      "source": "stooq",
+      "source_id": "SLV"
+    },
+    {
+      "id": "copper",
+      "symbol": "CPER",
+      "name": "铜 ETF",
+      "category": "贵金属",
+      "source": "stooq",
+      "source_id": "CPER"
+    },
+    {
+      "id": "oil",
+      "symbol": "USO",
+      "name": "原油 ETF",
+      "category": "能源",
+      "source": "stooq",
+      "source_id": "USO"
+    },
+    {
+      "id": "energy",
+      "symbol": "XLE",
+      "name": "能源行业 ETF",
+      "category": "能源",
+      "source": "stooq",
+      "source_id": "XLE"
+    },
+    {
+      "id": "clean_energy",
+      "symbol": "ICLN",
+      "name": "清洁能源 ETF",
+      "category": "能源",
+      "source": "stooq",
+      "source_id": "ICLN"
+    },
+    {
+      "id": "xom",
+      "symbol": "XOM",
+      "name": "埃克森美孚",
+      "category": "能源",
+      "source": "stooq",
+      "source_id": "XOM"
+    },
+    {
+      "id": "sp500",
+      "symbol": "SPY",
+      "name": "标普500 ETF",
+      "category": "股票指数",
+      "source": "stooq",
+      "source_id": "SPY"
+    },
+    {
+      "id": "nasdaq",
+      "symbol": "QQQ",
+      "name": "纳斯达克100 ETF",
+      "category": "股票指数",
+      "source": "stooq",
+      "source_id": "QQQ"
+    },
+    {
+      "id": "dow",
+      "symbol": "DIA",
+      "name": "道琼斯指数 ETF",
+      "category": "股票指数",
+      "source": "stooq",
+      "source_id": "DIA"
+    },
+    {
+      "id": "smallcap",
+      "symbol": "IWM",
+      "name": "美国小盘股 ETF",
+      "category": "股票指数",
+      "source": "stooq",
+      "source_id": "IWM"
+    },
+    {
+      "id": "hongkong",
+      "symbol": "EWH",
+      "name": "香港市场 ETF",
+      "category": "股票指数",
+      "source": "stooq",
+      "source_id": "EWH"
+    },
+    {
+      "id": "china_large",
+      "symbol": "FXI",
+      "name": "中国大盘股 ETF",
+      "category": "中国资产",
+      "source": "stooq",
+      "source_id": "FXI"
+    },
+    {
+      "id": "china_internet",
+      "symbol": "KWEB",
+      "name": "中概互联网 ETF",
+      "category": "中国资产",
+      "source": "stooq",
+      "source_id": "KWEB"
+    },
+    {
+      "id": "baba",
+      "symbol": "BABA",
+      "name": "阿里巴巴",
+      "category": "中国资产",
+      "source": "stooq",
+      "source_id": "BABA"
+    },
+    {
+      "id": "tcehy",
+      "symbol": "TCEHY",
+      "name": "腾讯控股 ADR",
+      "category": "中国资产",
+      "source": "stooq",
+      "source_id": "TCEHY"
+    },
+    {
+      "id": "semiconductor",
+      "symbol": "SMH",
+      "name": "半导体行业 ETF",
+      "category": "科技与AI",
+      "source": "stooq",
+      "source_id": "SMH"
+    },
+    {
+      "id": "technology",
+      "symbol": "XLK",
+      "name": "科技行业 ETF",
+      "category": "科技与AI",
+      "source": "stooq",
+      "source_id": "XLK"
+    },
+    {
+      "id": "software",
+      "symbol": "IGV",
+      "name": "软件行业 ETF",
+      "category": "科技与AI",
+      "source": "stooq",
+      "source_id": "IGV"
+    },
+    {
+      "id": "ai_robotics",
+      "symbol": "BOTZ",
+      "name": "AI 与机器人 ETF",
+      "category": "科技与AI",
+      "source": "stooq",
+      "source_id": "BOTZ"
+    },
+    {
+      "id": "nvda",
+      "symbol": "NVDA",
+      "name": "英伟达",
+      "category": "科技与AI",
+      "source": "stooq",
+      "source_id": "NVDA"
+    },
+    {
+      "id": "msft",
+      "symbol": "MSFT",
+      "name": "微软",
+      "category": "科技与AI",
+      "source": "stooq",
+      "source_id": "MSFT"
+    },
+    {
+      "id": "aapl",
+      "symbol": "AAPL",
+      "name": "苹果",
+      "category": "科技与AI",
+      "source": "stooq",
+      "source_id": "AAPL"
+    },
+    {
+      "id": "googl",
+      "symbol": "GOOGL",
+      "name": "谷歌母公司",
+      "category": "科技与AI",
+      "source": "stooq",
+      "source_id": "GOOGL"
+    },
+    {
+      "id": "meta",
+      "symbol": "META",
+      "name": "Meta 平台",
+      "category": "科技与AI",
+      "source": "stooq",
+      "source_id": "META"
+    },
+    {
+      "id": "amzn",
+      "symbol": "AMZN",
+      "name": "亚马逊",
+      "category": "消费",
+      "source": "stooq",
+      "source_id": "AMZN"
+    },
+    {
+      "id": "tsla",
+      "symbol": "TSLA",
+      "name": "特斯拉",
+      "category": "消费",
+      "source": "stooq",
+      "source_id": "TSLA"
+    },
+    {
+      "id": "consumer_discretionary",
+      "symbol": "XLY",
+      "name": "可选消费 ETF",
+      "category": "消费",
+      "source": "stooq",
+      "source_id": "XLY"
+    },
+    {
+      "id": "consumer_staples",
+      "symbol": "XLP",
+      "name": "必需消费 ETF",
+      "category": "消费",
+      "source": "stooq",
+      "source_id": "XLP"
+    },
+    {
+      "id": "financials",
+      "symbol": "XLF",
+      "name": "金融行业 ETF",
+      "category": "金融",
+      "source": "stooq",
+      "source_id": "XLF"
+    },
+    {
+      "id": "banks",
+      "symbol": "KBE",
+      "name": "银行业 ETF",
+      "category": "金融",
+      "source": "stooq",
+      "source_id": "KBE"
+    },
+    {
+      "id": "jpm",
+      "symbol": "JPM",
+      "name": "摩根大通",
+      "category": "金融",
+      "source": "stooq",
+      "source_id": "JPM"
+    },
+    {
+      "id": "healthcare",
+      "symbol": "XLV",
+      "name": "医疗保健行业 ETF",
+      "category": "医疗保健",
+      "source": "stooq",
+      "source_id": "XLV"
+    },
+    {
+      "id": "biotech",
+      "symbol": "XBI",
+      "name": "生物科技 ETF",
+      "category": "医疗保健",
+      "source": "stooq",
+      "source_id": "XBI"
+    },
+    {
+      "id": "unh",
+      "symbol": "UNH",
+      "name": "联合健康",
+      "category": "医疗保健",
+      "source": "stooq",
+      "source_id": "UNH"
+    },
+    {
+      "id": "industrial",
+      "symbol": "XLI",
+      "name": "工业行业 ETF",
+      "category": "工业与军工",
+      "source": "stooq",
+      "source_id": "XLI"
+    },
+    {
+      "id": "aerospace_defense",
+      "symbol": "ITA",
+      "name": "航空航天与军工 ETF",
+      "category": "工业与军工",
+      "source": "stooq",
+      "source_id": "ITA"
+    },
+    {
+      "id": "materials",
+      "symbol": "XLB",
+      "name": "材料行业 ETF",
+      "category": "材料",
+      "source": "stooq",
+      "source_id": "XLB"
+    },
+    {
+      "id": "real_estate",
+      "symbol": "XLRE",
+      "name": "房地产行业 ETF",
+      "category": "房地产",
+      "source": "stooq",
+      "source_id": "XLRE"
+    },
+    {
+      "id": "utilities",
+      "symbol": "XLU",
+      "name": "公用事业 ETF",
+      "category": "公用事业",
+      "source": "stooq",
+      "source_id": "XLU"
+    },
+    {
+      "id": "emerging_markets",
+      "symbol": "EEM",
+      "name": "新兴市场 ETF",
+      "category": "全球市场",
+      "source": "stooq",
+      "source_id": "EEM"
+    },
+    {
+      "id": "treasury_long",
+      "symbol": "TLT",
+      "name": "美国长期国债 ETF",
+      "category": "债券",
+      "source": "stooq",
+      "source_id": "TLT"
+    },
+    {
+      "id": "investment_grade",
+      "symbol": "LQD",
+      "name": "投资级公司债 ETF",
+      "category": "债券",
+      "source": "stooq",
+      "source_id": "LQD"
+    },
+    {
+      "id": "high_yield",
+      "symbol": "HYG",
+      "name": "高收益债 ETF",
+      "category": "债券",
+      "source": "stooq",
+      "source_id": "HYG"
+    },
+    {
+      "id": "dollar",
+      "symbol": "UUP",
+      "name": "美元指数代理 ETF",
+      "category": "货币",
+      "source": "stooq",
+      "source_id": "UUP"
+    },
+    {
+      "id": "fed_funds",
+      "symbol": "FEDFUNDS",
+      "name": "美国联邦基金利率",
+      "category": "宏观利率",
+      "source": "fred",
+      "source_id": "FEDFUNDS"
+    },
+    {
+      "id": "ten_year_yield",
+      "symbol": "DGS10",
+      "name": "美国10年期国债收益率",
+      "category": "宏观利率",
+      "source": "fred",
+      "source_id": "DGS10"
+    },
+    {
+      "id": "cpi",
+      "symbol": "CPIAUCSL",
+      "name": "美国消费者价格指数",
+      "category": "宏观通胀",
+      "source": "fred",
+      "source_id": "CPIAUCSL"
+    },
+    {
+      "id": "unemployment",
+      "symbol": "UNRATE",
+      "name": "美国失业率",
+      "category": "宏观就业",
+      "source": "fred",
+      "source_id": "UNRATE"
+    },
+    {
+      "id": "credit_spread",
+      "symbol": "BAMLH0A0HYM2",
+      "name": "美国高收益债信用利差",
+      "category": "宏观信用",
+      "source": "fred",
+      "source_id": "BAMLH0A0HYM2"
+    },
+    {
+      "id": "two_year_yield",
+      "symbol": "DGS2",
+      "name": "美国2年期国债收益率",
+      "category": "宏观利率",
+      "source": "fred",
+      "source_id": "DGS2"
+    },
+    {
+      "id": "yield_curve_10y2y",
+      "symbol": "T10Y2Y",
+      "name": "美国10年-2年收益率曲线",
+      "category": "宏观利率",
+      "source": "fred",
+      "source_id": "T10Y2Y"
+    },
+    {
+      "id": "ten_year_inflation_expectation",
+      "symbol": "T10YIE",
+      "name": "美国10年通胀预期",
+      "category": "宏观通胀",
+      "source": "fred",
+      "source_id": "T10YIE"
+    },
+    {
+      "id": "m2_money_supply",
+      "symbol": "M2SL",
+      "name": "美国 M2 货币供应",
+      "category": "宏观流动性",
+      "source": "fred",
+      "source_id": "M2SL"
+    },
+    {
+      "id": "tips_bond",
+      "symbol": "TIP",
+      "name": "通胀保值债 ETF",
+      "category": "债券",
+      "source": "stooq",
+      "source_id": "TIP"
+    },
+    {
+      "id": "treasury_short",
+      "symbol": "SHY",
+      "name": "美国短期国债 ETF",
+      "category": "债券",
+      "source": "stooq",
+      "source_id": "SHY"
+    },
+    {
+      "id": "treasury_intermediate",
+      "symbol": "IEF",
+      "name": "美国中期国债 ETF",
+      "category": "债券",
+      "source": "stooq",
+      "source_id": "IEF"
+    },
+    {
+      "id": "vix_futures",
+      "symbol": "VXX",
+      "name": "VIX 短期期货 ETN",
+      "category": "波动率",
+      "source": "stooq",
+      "source_id": "VXX"
+    },
+    {
+      "id": "agriculture",
+      "symbol": "DBA",
+      "name": "农产品 ETF",
+      "category": "商品周期",
+      "source": "stooq",
+      "source_id": "DBA"
+    },
+    {
+      "id": "natural_gas",
+      "symbol": "UNG",
+      "name": "天然气 ETF",
+      "category": "能源",
+      "source": "stooq",
+      "source_id": "UNG"
+    },
+    {
+      "id": "uranium",
+      "symbol": "URA",
+      "name": "铀矿 ETF",
+      "category": "商品周期",
+      "source": "stooq",
+      "source_id": "URA"
+    },
+    {
+      "id": "gold_miners",
+      "symbol": "GDX",
+      "name": "金矿股 ETF",
+      "category": "贵金属",
+      "source": "stooq",
+      "source_id": "GDX"
+    },
+    {
+      "id": "junior_gold_miners",
+      "symbol": "GDXJ",
+      "name": "小型金矿股 ETF",
+      "category": "贵金属",
+      "source": "stooq",
+      "source_id": "GDXJ"
+    },
+    {
+      "id": "japan",
+      "symbol": "EWJ",
+      "name": "日本市场 ETF",
+      "category": "全球市场",
+      "source": "stooq",
+      "source_id": "EWJ"
+    },
+    {
+      "id": "brazil",
+      "symbol": "EWZ",
+      "name": "巴西市场 ETF",
+      "category": "全球市场",
+      "source": "stooq",
+      "source_id": "EWZ"
+    },
+    {
+      "id": "india",
+      "symbol": "INDA",
+      "name": "印度市场 ETF",
+      "category": "全球市场",
+      "source": "stooq",
+      "source_id": "INDA"
+    },
+    {
+      "id": "south_korea",
+      "symbol": "EWY",
+      "name": "韩国市场 ETF",
+      "category": "全球市场",
+      "source": "stooq",
+      "source_id": "EWY"
+    },
+    {
+      "id": "taiwan",
+      "symbol": "EWT",
+      "name": "台湾市场 ETF",
+      "category": "全球市场",
+      "source": "stooq",
+      "source_id": "EWT"
+    },
+    {
+      "id": "europe",
+      "symbol": "VGK",
+      "name": "欧洲市场 ETF",
+      "category": "全球市场",
+      "source": "stooq",
+      "source_id": "VGK"
+    },
+    {
+      "id": "united_kingdom",
+      "symbol": "EWU",
+      "name": "英国市场 ETF",
+      "category": "全球市场",
+      "source": "stooq",
+      "source_id": "EWU"
+    },
+    {
+      "id": "sp500_equal_weight",
+      "symbol": "RSP",
+      "name": "标普500等权 ETF",
+      "category": "风格因子",
+      "source": "stooq",
+      "source_id": "RSP"
+    },
+    {
+      "id": "momentum_factor",
+      "symbol": "MTUM",
+      "name": "动量因子 ETF",
+      "category": "风格因子",
+      "source": "stooq",
+      "source_id": "MTUM"
+    },
+    {
+      "id": "quality_factor",
+      "symbol": "QUAL",
+      "name": "质量因子 ETF",
+      "category": "风格因子",
+      "source": "stooq",
+      "source_id": "QUAL"
+    },
+    {
+      "id": "value_factor",
+      "symbol": "VLUE",
+      "name": "价值因子 ETF",
+      "category": "风格因子",
+      "source": "stooq",
+      "source_id": "VLUE"
+    },
+    {
+      "id": "low_volatility_factor",
+      "symbol": "USMV",
+      "name": "低波动因子 ETF",
+      "category": "风格因子",
+      "source": "stooq",
+      "source_id": "USMV"
+    },
+    {
+      "id": "link",
+      "symbol": "LINK",
+      "name": "Chainlink 预言机网络",
+      "category": "加密货币",
+      "source": "binance",
+      "source_id": "chainlink"
+    },
+    {
+      "id": "avax",
+      "symbol": "AVAX",
+      "name": "Avalanche 公链",
+      "category": "加密货币",
+      "source": "binance",
+      "source_id": "avalanche-2"
+    },
+    {
+      "id": "dot",
+      "symbol": "DOT",
+      "name": "Polkadot 跨链网络",
+      "category": "加密货币",
+      "source": "binance",
+      "source_id": "polkadot"
+    },
+    {
+      "id": "vix_index",
+      "symbol": "VIXCLS",
+      "name": "CBOE VIX 恐慌指数",
+      "category": "恐慌指数",
+      "source": "fred",
+      "source_id": "VIXCLS"
+    },
+    {
+      "id": "nasdaq_volatility",
+      "symbol": "VXNCLS",
+      "name": "纳斯达克100波动率指数",
+      "category": "恐慌指数",
+      "source": "fred",
+      "source_id": "VXNCLS"
+    },
+    {
+      "id": "russell_volatility",
+      "symbol": "RVXCLS",
+      "name": "罗素2000波动率指数",
+      "category": "恐慌指数",
+      "source": "fred",
+      "source_id": "RVXCLS"
+    },
+    {
+      "id": "dow_volatility",
+      "symbol": "VXDCLS",
+      "name": "道琼斯波动率指数",
+      "category": "恐慌指数",
+      "source": "fred",
+      "source_id": "VXDCLS"
+    },
+    {
+      "id": "gold_volatility",
+      "symbol": "GVZCLS",
+      "name": "黄金 ETF 波动率指数",
+      "category": "跨资产波动率",
+      "source": "fred",
+      "source_id": "GVZCLS"
+    },
+    {
+      "id": "oil_volatility",
+      "symbol": "OVXCLS",
+      "name": "原油 ETF 波动率指数",
+      "category": "跨资产波动率",
+      "source": "fred",
+      "source_id": "OVXCLS"
+    },
+    {
+      "id": "emerging_market_volatility",
+      "symbol": "VXEEMCLS",
+      "name": "新兴市场 ETF 波动率指数",
+      "category": "跨资产波动率",
+      "source": "fred",
+      "source_id": "VXEEMCLS"
+    },
+    {
+      "id": "st_louis_financial_stress",
+      "symbol": "STLFSI4",
+      "name": "圣路易斯联储金融压力指数",
+      "category": "金融压力",
+      "source": "fred",
+      "source_id": "STLFSI4"
+    },
+    {
+      "id": "chicago_financial_conditions",
+      "symbol": "NFCI",
+      "name": "芝加哥联储全国金融条件指数",
+      "category": "金融压力",
+      "source": "fred",
+      "source_id": "NFCI"
+    }
+  ]
+}
